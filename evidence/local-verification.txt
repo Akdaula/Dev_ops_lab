@@ -1,0 +1,31 @@
+## Functional verification 2026-12-18T14:25:45Z
+HTTP/1.1 200 OK
+HTTP/1.1 201 CREATED
+{"id":1,"title":"Deploy version one"}
+HTTP/1.1 200 OK
+[{"id":1,"title":"Deploy version one"}]
+HTTP/1.1 400 BAD REQUEST
+{"error":"Invalid title"}
+
+## smoke.sh
+All smoke tests passed
+## Persistence 2026-12-18T14:25:46Z
+ Network dev_ops_lab_default Removed 
+ Container dev_ops_lab-api-1 Healthy 
+[{"id":1,"title":"Deploy version one"},{"id":2,"title":"ci-task-1797603946"}]
+
+## DB outage 2026-12-18T14:25:59Z
+ Container dev_ops_lab-db-1 Stopped 
+HTTP/1.1 503 SERVICE UNAVAILABLE
+{"status":"unavailable"}
+
+## DB recovery 2026-12-18T14:25:59Z
+ Container dev_ops_lab-db-1 Started 
+ Container dev_ops_lab-api-1 Healthy 
+HTTP/1.1 200 OK
+{"status":"ok"}
+
+NAME                  IMAGE                COMMAND                  SERVICE   CREATED          STATUS                    PORTS
+dev_ops_lab-api-1     task-api:local       "gunicorn --bind 0.0…"   api       19 seconds ago   Up 12 seconds (healthy)   8000/tcp
+dev_ops_lab-db-1      postgres:16-alpine   "docker-entrypoint.s…"   db        19 seconds ago   Up 6 seconds (healthy)    5432/tcp
+dev_ops_lab-proxy-1   nginx:alpine         "/docker-entrypoint.…"   proxy     19 seconds ago   Up 7 seconds              127.0.0.1:8080->80/tcp
