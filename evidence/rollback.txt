@@ -1,0 +1,24 @@
+## Rollback demo 2026-12-18T14:43:08Z
+ Image task-api:v1 Building 
+ Image task-api:v1 Built 
+ Container dev_ops_lab-api-1 Healthy 
+v1 health:
+{"status":"ok"}
+
+ Image task-api:v2 Building 
+ Image task-api:v2 Built 
+ Container dev_ops_lab-db-1 Healthy 
+v2 health:
+{"status":"ok","version":"v2"}
+
+ Container dev_ops_lab-api-1 Healthy 
+after rollback to v1:
+{"status":"ok"}
+
+tasks still present:
+[{"id":1,"title":"Deploy version one"},{"id":2,"title":"ci-task-1797603946"}]
+
+CONTAINER             REPOSITORY          TAG                 PLATFORM            IMAGE ID            SIZE                CREATED
+dev_ops_lab-api-1     task-api            v1                  linux/arm64         e4e33768a02a        246MB               18 minutes ago
+dev_ops_lab-db-1      postgres            16-alpine           linux/arm64/v8      e7642ac3e515        426MB               2 days ago
+dev_ops_lab-proxy-1   nginx               alpine              linux/arm64/v8      25a0ee122bb0        102MB               8 days ago
