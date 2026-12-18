@@ -17,7 +17,7 @@ def health():
         with connect() as conn:
             conn.execute("CREATE TABLE IF NOT EXISTS tasks ("
                          "id SERIAL PRIMARY KEY, title TEXT NOT NULL)")
-        return {"status": "ok"}
+        return {"status": "ok", "version": "v2"}
     except psycopg.Error:
         return {"status": "unavailable"}, 503
 
