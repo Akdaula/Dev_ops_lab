@@ -1,1 +1,4 @@
 release,git_commit,image_id,configuration,gate_status,decision,reviewer,utc_timestamp
+1.0.0,89c8259ecbd976e61f6894a85dfddc7fbf5e0530,sha256:25c31da8f10368976d8b748b091704d8ca9c539972ea628343b97e31be35d45b,deploy/stable.env (DEMO_FAIL=0),CRITICAL gate passed (exit 0); 53 HIGH entries open,Approved for local lab only; known-good release,none (self-check; no peer review),2026-12-25T11:17:53Z
+1.1.0,89c8259ecbd976e61f6894a85dfddc7fbf5e0530,sha256:29821dcb9bf2d8bc1c0aa5681f72748a12579b61d956636f093f505ecadbdf0f,deploy/candidate.env (DEMO_FAIL=0),CRITICAL gate passed (exit 0); 53 HIGH entries open,Approved for local lab only; candidate,none (self-check; no peer review),2026-12-25T11:18:08Z
+1.1.0,89c8259ecbd976e61f6894a85dfddc7fbf5e0530,sha256:29821dcb9bf2d8bc1c0aa5681f72748a12579b61d956636f093f505ecadbdf0f,deploy/incident.env (DEMO_FAIL=1),Same image as candidate,Deliberate failure; rolled back to 1.0.0,none (self-check; no peer review),2026-12-25T11:18:26Z
