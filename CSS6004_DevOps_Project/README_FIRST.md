@@ -16,6 +16,15 @@ Read the Word guide for security scanning, approved release, deliberate failure,
 
 References: https://docs.docker.com/compose/ ; https://docs.github.com/en/actions ; https://trivy.dev/ ; https://prometheus.io/docs/
 
+## Team, owner and architecture
+- **Team:** Akdaula (individual project)
+- **Project owner:** Akdaula (GitHub: `Akdaula`)
+- **Repository:** https://github.com/Akdaula/Dev_ops_lab, folder `CSS6004_DevOps_Project/`
+
+Campus Status is one stateless Python HTTP service in a non-root, read-only container, published only on `127.0.0.1:8080`. It exposes `/healthz`, `/api/status` and `/metrics`, and writes JSON logs. Two image releases (1.0.0 and 1.1.0) share the same code. `deploy/*.env` selects the image and the fault flag, and `scripts/deploy.sh` applies that choice with Docker Compose.
+
+Each push runs the GitHub Actions workflow `.github/workflows/campus-status-ci.yml`, stored at the repository root because GitHub only reads workflows from there: unit tests, configuration gate, image build, critical-vulnerability gate, disposable deployment, 20-request probe and evidence upload. Releases are deployed locally by hand after the gate is reviewed.
+
 ## Quick application proof (no Docker required)
 Run from the project directory:
 ```sh
