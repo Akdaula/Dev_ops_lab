@@ -1,0 +1,7 @@
+PASS: loopback-only binding
+PASS: read-only root
+PASS: no new privileges
+PASS: drop capabilities
+PASS: non-root Dockerfile user
+PASS: health check
+PASS: explicit app source

@@ -1,0 +1,10 @@
+test_api (test_service.ServiceTests.test_api) ... ok
+test_counter (test_service.ServiceTests.test_counter) ... ok
+test_failure (test_service.ServiceTests.test_failure) ... ok
+test_healthy (test_service.ServiceTests.test_healthy) ... ok
+test_unknown_path (test_service.ServiceTests.test_unknown_path) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK

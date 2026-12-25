@@ -1,0 +1,56 @@
+name: Campus Status CI
+# GitHub only runs workflows from the repository root, so the project's supplied
+# workflow lives here and works inside CSS6004_DevOps_Project/.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: CSS6004_DevOps_Project
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # Actions are pinned to full commit SHAs; the comment shows the release tag.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+      - name: Unit tests and configuration gate
+        run: |
+          python -m unittest discover -s tests -v
+          python scripts/check_config.py
+          docker compose config --quiet
+      - name: Build image
+        run: |
+          mkdir -p evidence
+          docker build --build-arg APP_VERSION=1.0.0 -t campus-status:1.0.0 .
+          docker image inspect campus-status:1.0.0 --format '{{.Id}}' > evidence/ci-image-id.txt
+      - name: Reject critical image vulnerabilities
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          scan-type: image
+          image-ref: campus-status:1.0.0
+          format: table
+          output: CSS6004_DevOps_Project/evidence/ci-vulns.txt
+          severity: CRITICAL
+          exit-code: '1'
+      - name: Validate disposable deployment
+        run: |
+          bash scripts/deploy.sh deploy/stable.env
+          python scripts/probe.py --count 20 --output evidence/ci-probe.json
+          docker compose logs --no-color > evidence/ci-service.log
+      - name: Upload evidence even on failure
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: ci-evidence
+          path: CSS6004_DevOps_Project/evidence/
+          if-no-files-found: warn
+      - name: Clean up
+        if: always()
+        run: docker compose down --remove-orphans

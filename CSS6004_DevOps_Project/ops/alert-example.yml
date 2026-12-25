@@ -1,0 +1,12 @@
+# Illustrative Prometheus rule; optional if a Prometheus server is available.
+# Scrape /metrics on the app; evaluate using a window with traffic.
+groups:
+  - name: campus-status
+    rules:
+      - alert: CampusApiErrorRatioHigh
+        expr: (increase(campus_api_errors_total[5m]) / clamp_min(increase(campus_api_requests_total[5m]), 1)) > 0.05
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Campus Status API error ratio above 5%"

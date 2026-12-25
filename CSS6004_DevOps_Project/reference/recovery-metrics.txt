@@ -1,0 +1,6 @@
+# HELP campus_api_requests_total Total API requests.
+# TYPE campus_api_requests_total counter
+campus_api_requests_total 20
+# HELP campus_api_errors_total API requests returning 503.
+# TYPE campus_api_errors_total counter
+campus_api_errors_total 0
