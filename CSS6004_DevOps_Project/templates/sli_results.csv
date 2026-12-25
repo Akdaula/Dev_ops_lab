@@ -1,1 +1,6 @@
 phase,requests,successes,failures,availability_percent,target_percent,error_budget_requests,pass,evidence
+baseline,20,20,0,100.0,95.0,1,PASS,evidence/baseline.json
+candidate,20,20,0,100.0,95.0,1,PASS,evidence/candidate.json
+incident,20,0,20,0.0,95.0,1,FAIL,evidence/incident.json
+recovery,20,20,0,100.0,95.0,1,PASS,evidence/recovery.json
+combined,80,60,20,75.0,95.0,4,FAIL,evidence/project_result.html

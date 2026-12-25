@@ -1,1 +1,12 @@
 evidence_id,phase,artifact,utc_timestamp,command_or_source,result,notes
+E01,Prepare and test,tool-versions.txt; tests.txt; config-check.txt; compose-rendered.yml,2026-12-25,python3 -m unittest; scripts/check_config.py; docker compose config,5/5 tests; 7/7 checks,Local Python 3.14.3; CI repeats the tests on 3.12
+E02,Local demo,local_demo/; local_demo-transcript.txt,2026-12-25,python3 -m scripts.local_demo,"60/80 successful, as designed",Not a Docker or CI result
+E03,Git and images,source-commit.txt; release_register.csv; https://github.com/Akdaula/Dev_ops_lab/pull/3,2026-12-25T11:16Z,git; docker build,Tag v1.0.0 = 89c8259; two distinct image IDs,PR merged without peer review
+E04,Security,scan-*.json; sbom-*.json; gate-*.txt; security_findings.csv,2026-12-25T11:15Z,trivy image,0 CRITICAL; 53 HIGH entries (16 CVEs) per image; 89 SBOM components,Local-lab decision only
+E05,CI,https://github.com/Akdaula/Dev_ops_lab/actions/runs/51776455514; ci-evidence/,2026-12-25T11:16:33Z,GitHub Actions,success; probe 20/20,"Runner builds its own image, so its ID differs from the local one"
+E06,Baseline,"baseline.json, -health, -metrics, -container, .log",2026-12-25T11:17:57Z,deploy.sh stable.env; probe.py,20/20,Release 1.0.0
+E07,Candidate and incident,candidate.*; incident.*; timeline.txt,2026-12-25T11:18:26Z,deploy.sh candidate.env / incident.env; probe.py,"20/20, then 0/20 with HTTP 503","deploy.sh exit 1, as expected"
+E08,Rollback,recovery.*; timeline.txt; incident_postmortem.md,2026-12-25T11:18:35Z,deploy.sh stable.env; probe.py,20/20; 9.569 s from detection,Same image ID as baseline
+E09,Dashboard,project_result.html,2026-12-25T11:18Z,scripts/build_report.py,60/80 = 75.0%,Built from the four probe files
+E10,Operations,runbook.md; ops/alert-example.yml; promtool-check.txt,2026-12-25,promtool check rules,"1 rule, syntax valid",Alert is a design; no Prometheus server was run
+E11,Reproducibility,reproduce.json; reproduce.txt,2026-12-25T11:19:07Z,Fresh clone of tag v1.0.0,20/20,Self-verification; reused the local image
